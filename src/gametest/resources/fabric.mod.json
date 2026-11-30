@@ -4,6 +4,6 @@
 	"version": "1.0.0",
 	"name": "Aurora Client Tests",
 	"environment": "client",
-	"entrypoints": { "fabric-client-gametest": ["dev.aurora.test.AuroraClientGameTest"] },
+	"entrypoints": { "fabric-client-gametest": ["dev.aurora.test.AuroraClientGameTest", "dev.aurora.test.ShowcaseGameTest"] },
 	"depends": { "aurora": "*" }
 }
