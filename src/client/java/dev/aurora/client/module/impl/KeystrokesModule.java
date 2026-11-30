@@ -75,20 +75,20 @@ public final class KeystrokesModule extends HudModule {
 		}
 		if (showSpace.on()) {
 			float t = anim[6];
-			g.fill(0, y, WIDTH, y + SPACE_H, Render.lerpColor(IDLE_BG, PRESSED_BG, t));
+			g.fill(0, y, WIDTH, y + SPACE_H, Render.lerpColor(idleBg(), PRESSED_BG, t));
 			int bar = Render.lerpColor(color.argb(), 0xFF111111, t);
 			g.fill(WIDTH / 2 - 12, y + SPACE_H / 2, WIDTH / 2 + 12, y + SPACE_H / 2 + 1, bar);
 		}
 	}
 
 	private void key(GuiGraphicsExtractor g, Font font, String label, int x, int y, int w, int h, float t) {
-		g.fill(x, y, x + w, y + h, Render.lerpColor(IDLE_BG, PRESSED_BG, t));
+		g.fill(x, y, x + w, y + h, Render.lerpColor(idleBg(), PRESSED_BG, t));
 		int c = Render.lerpColor(color.argb(), 0xFF111111, t);
 		g.text(font, label, x + (w - font.width(label)) / 2 + 1, y + (h - font.lineHeight) / 2 + 1, c, shadow.on() && t < 0.5f);
 	}
 
 	private void mouse(GuiGraphicsExtractor g, Font font, String label, int cps, int x, int y, int w, float t) {
-		g.fill(x, y, x + w, y + MOUSE_H, Render.lerpColor(IDLE_BG, PRESSED_BG, t));
+		g.fill(x, y, x + w, y + MOUSE_H, Render.lerpColor(idleBg(), PRESSED_BG, t));
 		int c = Render.lerpColor(color.argb(), 0xFF111111, t);
 		boolean sh = shadow.on() && t < 0.5f;
 		g.text(font, label, x + (w - font.width(label)) / 2 + 1, y + 3, c, sh);
@@ -99,6 +99,11 @@ public final class KeystrokesModule extends HudModule {
 		pose.scale(0.6f, 0.6f);
 		g.text(font, cpsText, -font.width(cpsText) / 2, 0, c, false);
 		pose.popMatrix();
+	}
+
+	/** With Background off, idle keys are invisible (only their labels show) and still flash white when pressed. */
+	private int idleBg() {
+		return background.on() ? IDLE_BG : 0x00FFFFFF;
 	}
 
 	private static String label(KeyMapping mapping) {

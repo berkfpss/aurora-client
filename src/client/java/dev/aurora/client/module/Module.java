@@ -40,6 +40,11 @@ public abstract class Module {
 		return setting;
 	}
 
+	/** For modules where an inherited setting has no effect, so it does not show up in the menu. */
+	protected final void removeSetting(Setting<?> setting) {
+		settings.remove(setting);
+	}
+
 	public List<Setting<?>> settings() {
 		return Collections.unmodifiableList(settings);
 	}

@@ -23,6 +23,7 @@ public final class ArmorStatusModule extends HudModule {
 
 	public ArmorStatusModule() {
 		super("armor", "Armor Status", "Shows your armor and its durability", true, 1f, 0.62f);
+		removeSetting(background); // items float freely, like vanilla
 	}
 
 	private List<ItemStack> items(boolean preview) {
