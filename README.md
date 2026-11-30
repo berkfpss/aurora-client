@@ -73,7 +73,7 @@ Both keys can be rebound in *Options → Controls → Aurora Client*.
 ## 📦 Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.3**.
-2. Download `aurora-client-1.0.0.jar` from [Releases](https://github.com/berkfpss/aurora-client/releases/latest), and put it in your `.minecraft/mods` folder together with [Fabric API](https://modrinth.com/mod/fabric-api).
+2. Download the latest `aurora-client-*.jar` from [Releases](https://github.com/berkfpss/aurora-client/releases/latest), and put it in your `.minecraft/mods` folder together with [Fabric API](https://modrinth.com/mod/fabric-api).
 3. Launch the Fabric profile and press <kbd>Right Shift</kbd>.
 
 Settings are saved to `config/aurora-client.json`.
