@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "aurora-test",
+	"version": "1.0.0",
+	"name": "Aurora Client Tests",
+	"environment": "client",
+	"entrypoints": { "fabric-client-gametest": ["dev.aurora.test.AuroraClientGameTest"] },
+	"depends": { "aurora": "*" }
+}

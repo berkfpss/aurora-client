@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "aurora",
+	"version": "${version}",
+	"name": "Aurora Client",
+	"description": "A clean, lightweight PvP & QoL client. Press Right Shift to open the mod menu.",
+	"authors": ["berkfpss"],
+	"contact": {
+		"homepage": "https://github.com/berkfpss/aurora-client",
+		"sources": "https://github.com/berkfpss/aurora-client",
+		"issues": "https://github.com/berkfpss/aurora-client/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/aurora/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.aurora.client.AuroraClient"]
+	},
+	"mixins": [
+		{ "config": "aurora.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
